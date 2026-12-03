@@ -1474,7 +1474,23 @@
         // Command Execution Engine
         function executeCommand(raw) {
             const trimmed = raw.trim();
-            if (!trimmed) return;
+            const awaitingApt = (window.KaliLiveEngine && typeof window.KaliLiveEngine.isAwaitingAptConfirm === 'function' && window.KaliLiveEngine.isAwaitingAptConfirm());
+            if (!trimmed && !awaitingApt) return;
+
+            if (awaitingApt) {
+                const activeTab = getActiveTab();
+                const cmdRow = document.createElement('div');
+                cmdRow.className = 'kali-history-cmd';
+                cmdRow.innerHTML = window.KaliLiveEngine.getEchoPromptHtml(trimmed || 'Y');
+                historyZone.appendChild(cmdRow);
+                const ob = document.createElement('div');
+                ob.className = 'kali-output-block';
+                historyZone.appendChild(ob);
+                window.KaliLiveEngine.handleAptConfirm(trimmed, ob, terminalBody, () => {
+                    activeTab.historyHtml = historyZone.innerHTML;
+                });
+                return;
+            }
 
             const activeTab = getActiveTab();
             activeTab.cmdHistory.push(trimmed);
@@ -1518,6 +1534,22 @@
             }
 
             
+            // EASTER EGG: spinworld (3D 0/1 Binary Earth in both BASIC & EXPERT!)
+            if (trimmed.toLowerCase() === 'spinworld' && window.KaliLiveEngine && typeof window.KaliLiveEngine.startSpinWorld === 'function') {
+                const activeTab = getActiveTab();
+                const cmdRow = document.createElement('div');
+                cmdRow.className = 'kali-history-cmd';
+                cmdRow.innerHTML = window.KaliLiveEngine.getEchoPromptHtml(trimmed);
+                historyZone.appendChild(cmdRow);
+                const ob = document.createElement('div');
+                ob.className = 'kali-output-block';
+                historyZone.appendChild(ob);
+                window.KaliLiveEngine.startSpinWorld(ob, terminalBody, () => {
+                    activeTab.historyHtml = historyZone.innerHTML;
+                });
+                return;
+            }
+
             // EASTER EGG: matrix digital rain stream
             if (trimmed.toLowerCase() === 'matrix') {
                 const cmdRow = document.createElement('div');
@@ -1572,31 +1604,124 @@
                 return;
             }
 
-            // Create command echo row
+            // Create command echo row (respects active interactive sub-shell prompt!)
             const cmdRow = document.createElement('div');
             cmdRow.className = 'kali-history-cmd';
-            cmdRow.innerHTML = `
-                <div class="kali-prompt-line1">
-                    ┌──(<span class="kali-user">Sunny</span><span class="kali-skull">㉿</span><span class="kali-host">SUNNY</span>)-[<span class="kali-path">~</span>]
-                </div>
-                <div class="kali-input-row">
-                    <span class="kali-prompt-line2">└─$</span>
-                    <span class="kali-executed-text">${escapeHtml(trimmed)}</span>
-                </div>
-            `;
+            if (window.KaliLiveEngine && typeof window.KaliLiveEngine.getEchoPromptHtml === 'function') {
+                cmdRow.innerHTML = window.KaliLiveEngine.getEchoPromptHtml(trimmed);
+            } else {
+                cmdRow.innerHTML = `
+                    <div class="kali-prompt-line1">
+                        ┌──(<span class="kali-user">Sunny</span><span class="kali-skull">㉿</span><span class="kali-host">SUNNY</span>)-[<span class="kali-path">~</span>]
+                    </div>
+                    <div class="kali-input-row">
+                        <span class="kali-prompt-line2">└─$</span>
+                        <span class="kali-executed-text">${escapeHtml(trimmed)}</span>
+                    </div>
+                `;
+            }
             historyZone.appendChild(cmdRow);
 
-            // Generate realistic output
-            const output = generateTerminalResponse(trimmed);
+            // Stop any running continuous stream if user runs 'off' / new command
+            if (window.KaliLiveEngine && window.KaliLiveEngine.isStreamRunning()) {
+                window.KaliLiveEngine.stopLiveStream();
+                if (trimmed.toLowerCase().endsWith(' off')) {
+                    const ob = document.createElement('div');
+                    ob.className = 'kali-output-block';
+                    ob.innerHTML = '<span style="color:#94a3b8;">[*] Modül akışı durduruldu.</span>';
+                    historyZone.appendChild(ob);
+                    activeTab.historyHtml = historyZone.innerHTML;
+                    return;
+                }
+            }
+
+            // Check APT, EXPERT mode permission, active subshell, Pipes (|), VFS
+            let output = null;
+            if (window.KaliLiveEngine && typeof window.KaliLiveEngine.handleAptCommand === 'function') {
+                output = window.KaliLiveEngine.handleAptCommand(trimmed);
+                if (output && typeof output === 'object' && Array.isArray(output.__aptStreamPkgs)) {
+                    const ob = document.createElement('div');
+                    ob.className = 'kali-output-block';
+                    historyZone.appendChild(ob);
+                    window.KaliLiveEngine.runAnimatedAptInstall(output.__aptStreamPkgs, ob, terminalBody, () => {
+                        activeTab.historyHtml = historyZone.innerHTML;
+                    });
+                    return;
+                }
+            }
+            if (output === null && window.KaliLiveEngine && typeof window.KaliLiveEngine.checkExpertPermission === 'function') {
+                output = window.KaliLiveEngine.checkExpertPermission(trimmed);
+            }
+            if (output === null && window.KaliLiveEngine && window.KaliLiveEngine.isSubshellActive()) {
+                output = window.KaliLiveEngine.handleActiveSubshell(trimmed);
+            }
+            if (output === null) {
+                if (trimmed.includes('|') && window.KaliLiveEngine && typeof window.KaliLiveEngine.applyPipeFilter === 'function') {
+                    const pipeParts = trimmed.split('|');
+                    const baseCmd = pipeParts[0].trim();
+                    let curOut = window.KaliLiveEngine.handleVfsCommand(baseCmd);
+                    if (curOut === null) curOut = generateTerminalResponse(baseCmd);
+                    for (let pi = 1; pi < pipeParts.length; pi++) {
+                        curOut = window.KaliLiveEngine.applyPipeFilter(curOut, pipeParts[pi]);
+                    }
+                    output = curOut;
+                } else {
+                    if (window.KaliLiveEngine && typeof window.KaliLiveEngine.handleVfsCommand === 'function') {
+                        output = window.KaliLiveEngine.handleVfsCommand(trimmed);
+                    }
+                    if (output === null) {
+                        output = generateTerminalResponse(trimmed);
+                    }
+                }
+            }
+
             const outputBox = document.createElement('div');
             outputBox.className = 'kali-output-block';
-            outputBox.innerHTML = output;
             historyZone.appendChild(outputBox);
 
-            // Update active tab history
-            activeTab.historyHtml = historyZone.innerHTML;
+            const cleanStreamBin = trimmed.toLowerCase().replace(/^sudo\s+/, '').split(/\s+/)[0] || '';
+            const streamTools = ['ffuf','nmap','nikto','hping3','tshark','tcpdump','gobuster','feroxbuster','dirb','wfuzz','masscan','rustscan','sqlmap','hydra','medusa','patator','john','hashcat','wpscan','nuclei','dalfox','commix','sublist3r','arjun','waybackurls','searchsploit','enum4linux','crackmapexec','netexec','linpeas','winpeas','volatility','yara','binwalk','chkrootkit','rkhunter','iptables','msfvenom','nc','ncat','curl','dig','ping','traceroute','slowhttptest','wrk'];
 
-            // Scroll down
+            if (streamTools.includes(cleanStreamBin) && typeof output === 'string' && output.includes('\n')) {
+                const lines = output.split('\n');
+                if (lines.length > 3 && lines.length <= 250) {
+                    let lineIdx = 0;
+                    outputBox.innerHTML = '';
+                    const streamTimer = setInterval(() => {
+                        lineIdx++;
+                        outputBox.innerHTML = lines.slice(0, lineIdx).join('\n');
+                        terminalBody.scrollTop = terminalBody.scrollHeight;
+                        if (lineIdx >= lines.length) {
+                            clearInterval(streamTimer);
+                            activeTab.historyHtml = historyZone.innerHTML;
+                        }
+                    }, 42);
+                    return;
+                }
+            }
+
+            // Trigger Visual Packet Radar & record last output for NetRunner AI
+            if (window.LflPacketRadar && typeof window.LflPacketRadar.triggerFromCommand === 'function') {
+                window.LflPacketRadar.triggerFromCommand(trimmed);
+            }
+            if (window.KaliLiveEngine && typeof window.KaliLiveEngine.recordLastResult === 'function') {
+                window.KaliLiveEngine.recordLastResult(trimmed, typeof output === 'string' ? output : '');
+            }
+
+            if (window.KaliLiveEngine && typeof window.KaliLiveEngine.detectContinuousStream === 'function') {
+                const streamKind = window.KaliLiveEngine.detectContinuousStream(trimmed);
+                const blockedByExpert = (typeof output === 'string' && output.includes('command not found'));
+                if (streamKind && !blockedByExpert) {
+                    outputBox.innerHTML = '<div style="color:#38bdf8;font-size:11.5px;margin-bottom:4px;">[*] Canlı akış başlatıldı — durdurmak için <strong>Ctrl+C</strong> veya üstteki <strong>🛑 Durdur</strong> butonunu kullanın.</div>';
+                    window.KaliLiveEngine.startLiveStream(streamKind, outputBox, terminalBody, () => {
+                        activeTab.historyHtml = historyZone.innerHTML;
+                    });
+                    return;
+                }
+            }
+
+            outputBox.innerHTML = output;
+            activeTab.historyHtml = historyZone.innerHTML;
             terminalBody.scrollTop = terminalBody.scrollHeight;
         }
 
@@ -1639,8 +1764,8 @@
 </div>`;
             }
 
-            // EASTER EGG: sudo
-            if (lower === 'sudo' || lower.startsWith('sudo ')) {
+            // EASTER EGG: bare sudo only (allow sudo bettercap, sudo nmap, sudo hping3, etc. to run!)
+            if (lower === 'sudo' || lower === 'sudo su' || lower === 'sudo -i') {
                 return `
 <div style="color: #f43f5e; font-weight: 800; font-family: var(--font-mono); margin: 6px 0; text-shadow: 0 0 8px rgba(244,63,94,0.4);">
 [ARASAKA ICE_ALERT] Nice try, choom. Arasaka ICE is watching you.
@@ -2207,7 +2332,7 @@ Table: master_classified_flags
                     return false;
                 });
 
-                if (foundTerm && (cleanCliCmd.startsWith('sozluk') || cleanCliCmd.startsWith('dict') || cleanCliCmd.startsWith('explain') || cleanCliCmd.startsWith('man') || cleanCliCmd.startsWith('whatis') || foundTerm.tag.toLowerCase().replace(/[^a-z0-9]/g, '') === qClean)) {
+                if (foundTerm && (cleanCliCmd.startsWith('sozluk ') || cleanCliCmd.startsWith('dict ') || cleanCliCmd.startsWith('explain ') || cleanCliCmd.startsWith('kilavuz ') || cleanCliCmd.startsWith('kılavuz ') || cleanCliCmd.startsWith('man ') || cleanCliCmd.startsWith('whatis '))) {
                     return `
 <div class="kali-glossary-card" style="margin: 8px 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; border: 1px solid rgba(168, 85, 247, 0.45); background: rgba(15, 10, 30, 0.9); border-radius: 8px; padding: 14px; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.15);">
     <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(168, 85, 247, 0.25); padding-bottom: 6px; margin-bottom: 8px;">
@@ -2292,6 +2417,12 @@ Table: master_classified_flags
 
                 if (matchedRoom) {
                     markRoomCompletedInStorage(matchedRoom.id);
+                    if (!targetRoomId && window.KaliLiveEngine && typeof window.KaliLiveEngine.generateDynamicOutput === 'function') {
+                        const realCli = window.KaliLiveEngine.generateDynamicOutput(rawCmd, null);
+                        if (realCli) {
+                            return realCli + `<div style="color:#34d399;font-size:11px;margin-top:4px;font-family:var(--font-mono);">[+] Flag captured: <code style="color:#fde047;font-weight:700;">${escapeHtml(matchedRoom.flag)}</code></div>`;
+                        }
+                    }
                     return `
 <div class="kali-room-exec-card" style="margin: 8px 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; border: 1px solid rgba(0, 229, 255, 0.4); background: rgba(5, 15, 30, 0.85); border-radius: 8px; padding: 12px 14px; box-shadow: 0 4px 20px rgba(0, 229, 255, 0.12);">
     <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0, 229, 255, 0.2); padding-bottom: 6px; margin-bottom: 8px;">
@@ -2329,7 +2460,11 @@ Table: master_classified_flags
                     return false;
                 });
 
-                if (foundCmd && !cleanCliCmd.startsWith('nmap') && !cleanCliCmd.startsWith('hydra') && !cleanCliCmd.startsWith('gobuster') && !cleanCliCmd.startsWith('sqlmap')) {
+                if (foundCmd) {
+                    if (window.KaliLiveEngine && typeof window.KaliLiveEngine.generateDynamicOutput === 'function') {
+                        const liveOut = window.KaliLiveEngine.generateDynamicOutput(rawCmd, foundCmd);
+                        if (liveOut) return liveOut;
+                    }
                     return `
 <div style="font-family: var(--font-mono); font-size: 12px; line-height: 1.5; margin: 6px 0; border: 1px solid rgba(0, 229, 255, 0.3); background: rgba(5, 15, 30, 0.7); border-radius: 6px; padding: 10px 12px;">
     <div style="color: #38bdf8; font-weight: 700;">[⚙️] EXEC: <code style="color: #ffffff; font-weight: 800;">${escapeHtml(rawCmd)}</code></div>
@@ -3095,6 +3230,10 @@ Sunny     2401  0.0  0.3  24520  6820 pts/0    Ss   00:05   0:00 -bash
                 });
 
                 if (found) {
+                    if (window.KaliLiveEngine && typeof window.KaliLiveEngine.generateDynamicOutput === 'function') {
+                        const liveOut = window.KaliLiveEngine.generateDynamicOutput(rawCmd, found);
+                        if (liveOut) return liveOut;
+                    }
                     return `
 <div style="font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; margin: 4px 0;">
     <div style="color: #38bdf8; font-weight: 700;">[+] EXEC: <code style="color: #ffffff; font-weight: 800;">${escapeHtml(rawCmd)}</code></div>
@@ -3117,6 +3256,9 @@ Sunny     2401  0.0  0.3  24520  6820 pts/0    Ss   00:05   0:00 -bash
         }
 
         function getTerminalAllCommands() {
+            if (window.KaliLiveEngine && window.KaliLiveEngine.isSubshellActive()) {
+                return window.KaliLiveEngine.getSubshellCompletions('');
+            }
             const defaults = [
                 'help', 'clear', 'whoami', 'id', 'pwd', 'ls -la', 'uname -a', 'ip a', 'ps aux',
                 'uptime', 'date', 'whois lostfromlight.com', 'dig lostfromlight.com', 'curl.exe -I https://lostfromlight.com'
@@ -3130,7 +3272,44 @@ Sunny     2401  0.0  0.3  24520  6820 pts/0    Ss   00:05   0:00 -bash
         let lastTabPrefix = null;
 
         // Keydown handling for input (Enter, Up, Down, Tab)
+        // Titlebar BASIC/EXPERT & Stop Stream wiring
+        const btnBasicMode = document.getElementById('btn-term-mode-basic');
+        const btnExpertMode = document.getElementById('btn-term-mode-expert');
+        const btnStopStream = document.getElementById('btn-term-stop-stream');
+        if (window.KaliLiveEngine && typeof window.KaliLiveEngine.setTermMode === 'function') {
+            window.KaliLiveEngine.setTermMode(window.KaliLiveEngine.getTermMode());
+        }
+        if (btnBasicMode) btnBasicMode.addEventListener('click', () => window.KaliLiveEngine && window.KaliLiveEngine.setTermMode('basic'));
+        if (btnExpertMode) btnExpertMode.addEventListener('click', () => window.KaliLiveEngine && window.KaliLiveEngine.setTermMode('expert'));
+        if (btnStopStream) btnStopStream.addEventListener('click', () => window.KaliLiveEngine && window.KaliLiveEngine.stopLiveStream());
+        if (window.KaliLiveEngine && typeof window.KaliLiveEngine.setTermColor === 'function') {
+            window.KaliLiveEngine.setTermColor(localStorage.getItem('lfl_term_text_color') || 'default');
+            document.querySelectorAll('.term-color-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    window.KaliLiveEngine.setTermColor(dot.getAttribute('data-term-color'));
+                });
+            });
+        }
+
+        // Global Ctrl+C listener (works even if terminal input isn't focused!)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+                if (window.KaliLiveEngine && window.KaliLiveEngine.isStreamRunning()) {
+                    e.preventDefault();
+                    window.KaliLiveEngine.stopLiveStream();
+                    if (input) input.focus();
+                }
+            }
+        });
+
         input.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+                if (window.KaliLiveEngine && window.KaliLiveEngine.isStreamRunning()) {
+                    e.preventDefault();
+                    window.KaliLiveEngine.stopLiveStream();
+                    return;
+                }
+            }
             const activeTab = getActiveTab();
             const allCmds = getTerminalAllCommands();
 
@@ -6682,7 +6861,18 @@ Sunny     2401  0.0  0.3  24520  6820 pts/0    Ss   00:05   0:00 -bash
         let lastCtfPrefix = null;
 
         if (input) {
-            input.addEventListener('keydown', (e) => {
+            // Global Ctrl+C listener (works even if terminal input isn't focused!)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+                if (window.KaliLiveEngine && window.KaliLiveEngine.isStreamRunning()) {
+                    e.preventDefault();
+                    window.KaliLiveEngine.stopLiveStream();
+                    if (input) input.focus();
+                }
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     const cmd = input.value.trim();
                     if (!cmd) return;

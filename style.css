@@ -120,6 +120,13 @@ body.theme-corporate-cyber {
 .sidebar-collapsed {
     width: 78px;
 }
+.sidebar-collapsed .sidebar-header {
+    padding: 0 !important;
+    justify-content: center !important;
+}
+.sidebar-collapsed .brand-shield {
+    margin: 0 auto !important;
+}
 
 .sidebar-collapsed .brand-meta,
 .sidebar-collapsed .nav-label,
@@ -186,7 +193,7 @@ body.theme-corporate-cyber {
     width: 22px;
     height: 26px;
     object-fit: contain;
-    filter: drop-shadow(0 0 5px #34d399) drop-shadow(0 0 10px rgba(16, 185, 129, 0.8)) brightness(1.25);
+    filter: drop-shadow(0 0 6px #10b981) drop-shadow(0 0 14px rgba(0, 229, 255, 0.8)) brightness(1.6) contrast(1.2);
     transition: all 0.25s ease;
     animation: lflMiniPulse 3s ease-in-out infinite alternate;
 }
@@ -204,6 +211,8 @@ body.theme-corporate-cyber {
 /* TOPBAR CYBER TELEMETRY CHIP */
 .cyber-telemetry-chip {
     display: inline-flex;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
     align-items: center;
     gap: 7px;
     padding: 5px 12px;
@@ -8517,3 +8526,221 @@ code,
         padding-bottom: 105px !important;
     }
 }
+
+/* Topbar Cyber Brand Badge */
+.topbar-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 6px;
+    margin-right: 4px;
+    flex-shrink: 0;
+}
+.topbar-brand-badge .brand-shield {
+    width: 34px;
+    height: 34px;
+    background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.28), rgba(8, 13, 28, 0.95));
+    border: 1px solid rgba(52, 211, 153, 0.65);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+}
+.topbar-brand-badge .lfl-badge-rune {
+    width: 20px;
+    height: 24px;
+}
+
+/* ==========================================================================
+   MASTER 100% MOBILE & TABLET ZERO-OVERFLOW SUITE (ALL PAGES)
+   ========================================================================== */
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-split-grid,
+    .ctf-split-container,
+    .calculator-grid,
+    .commands-grid,
+    .tools-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-topbar {
+        padding: 0 10px !important;
+        height: 60px !important;
+        gap: 6px !important;
+    }
+
+    .topbar-left {
+        gap: 6px !important;
+        min-width: 0 !important;
+    }
+
+    .topbar-brand-badge {
+        margin-left: 2px !important;
+        margin-right: 2px !important;
+    }
+
+    .topbar-brand-badge .brand-shield {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .crumb-root,
+    .crumb-separator {
+        display: none !important;
+    }
+
+    .crumb-active {
+        font-size: 13px !important;
+        max-width: 120px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    .page-stage,
+    .app-viewport {
+        padding: 12px 10px 115px 10px !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .cyber-panel,
+    .terminal-window,
+    .command-card,
+    .tool-card,
+    .glossary-card,
+    .ctf-card,
+    .profile-card {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    pre,
+    code,
+    .code-block,
+    .telemetry-table-wrapper {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        word-break: break-word !important;
+    }
+
+    .commands-grid,
+    .tools-grid,
+    .starter-nodes-grid,
+    .glossary-grid,
+    .profile-stats-grid,
+    .metrics-row {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Modals 100% Mobile Fit */
+    .modal-card,
+    .cyber-modal-card,
+    .changelog-modal-card,
+    #auth-modal .modal-card,
+    #search-modal .modal-card {
+        width: calc(100vw - 20px) !important;
+        max-width: 100% !important;
+        max-height: 88vh !important;
+        overflow-y: auto !important;
+        margin: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent iOS Safari Zoom on Input Focus */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="search"],
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
+    /* Kali Terminal Titlebar, Packet Radar & 3D Spinworld Mobile Fit */
+    .kali-titlebar {
+        height: auto !important;
+        min-height: 44px !important;
+        padding: 8px 10px !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    .kali-window-controls {
+        display: none !important;
+    }
+
+    #term-color-bar {
+        margin-left: 0 !important;
+    }
+
+    #kali-terminal-body {
+        padding: 10px !important;
+        min-height: 340px !important;
+        max-height: 62vh !important;
+        overflow-x: hidden !important;
+    }
+
+    #kali-terminal-body .kali-output-block,
+    #kali-terminal-body .kali-output-block pre {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    #lfl-packet-radar-box {
+        padding: 8px 10px !important;
+    }
+
+    #lfl-radar-status {
+        font-size: 10px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+
+    .quick-labs-filter-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        padding-bottom: 4px !important;
+    }
+
+    .quick-labs-filter-row::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .quick-cmd-btn {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Fit 85-col 3D spinworld globe cleanly inside phone screen without horizontal scroll */
+    #kali-terminal-body pre[style*="radial-gradient"] {
+        font-size: clamp(5px, 1.75vw, 9.5px) !important;
+        line-height: 1.08 !important;
+        padding: 4px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .cyber-radio-widget,
+    #cyber-radio-widget,
+    .night-city-radio {
+        max-width: calc(100vw - 20px) !important;
+        right: 10px !important;
+        bottom: 10px !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+    }
+}
+
