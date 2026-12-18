@@ -61,12 +61,27 @@
         const statusEl = document.getElementById('lfl-radar-status');
 
         if (bin === 'nmap' || bin === 'masscan' || bin === 'rustscan') {
-            discoveredPorts = ['22', '80', '443', '3306', '8080'];
-            statusText = `🔍 PORT TARAMASI (${bin}) -> 10.10.1.5 üzerinde ${discoveredPorts.length} açık port tespit edildi!`;
+            discoveredPorts = lower.includes('1099') ? ['1099'] : ['21', '22', '80', '445', '1099', '3306'];
+            statusText = `🔍 PORT TARAMASI (${bin}) -> 10.10.1.5 üzerinde ${discoveredPorts.join(', ')} portları açık!`;
             for (let i = 0; i < 8; i++) {
                 spawnPacket('kali', 'gw', '#38bdf8', 'SYN', i * 90);
                 spawnPacket('gw', 'target', '#38bdf8', ':' + discoveredPorts[i % discoveredPorts.length], i * 90 + 180);
                 spawnPacket('target', 'kali', '#34d399', 'SYN-ACK', i * 90 + 380);
+            }
+        } else if (bin === 'msfconsole' || bin === 'exploit' || bin === 'run' || bin === 'sysinfo' || bin === 'shell' || lower.includes('java_rmi')) {
+            if (!discoveredPorts.includes('1099')) discoveredPorts = ['1099', '22', '80', '445'];
+            statusText = '⚡ METASPLOIT LAB -> 10.10.1.5:1099 (Java RMI) Meterpreter oturum trafiği aktif!';
+            for (let i = 0; i < 8; i++) {
+                spawnPacket('kali', 'gw', '#f87171', 'RMI:1099', i * 95);
+                spawnPacket('gw', 'target', '#fbbf24', 'STAGE', i * 95 + 170);
+                spawnPacket('target', 'kali', '#34d399', 'METERPRETER', i * 95 + 340);
+            }
+        } else if (bin === 'ip' || bin === 'route' || bin === 'arp') {
+            showLanHosts = true;
+            statusText = '🧭 AĞ TOPOLOJİSİ (LAN / Switch / Router) -> Gateway 192.168.1.1 üzerinden 10.10.1.0/24 ağına rota doğrulandı';
+            for (let i = 0; i < 4; i++) {
+                spawnPacket('kali', 'gw', '#38bdf8', 'ARP/ROUTE', i * 140);
+                spawnPacket('gw', 'kali', '#34d399', 'MAC/GW', i * 140 + 200);
             }
         } else if (bin === 'bettercap' || bin === 'arpspoof' || bin === 'ettercap' || bin === 'responder' || lower.includes('net.sniff') || lower.includes('arp.spoof')) {
             showLanHosts = true;

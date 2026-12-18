@@ -1,0 +1,496 @@
+/* =====================================================================
+   LFL // LOST FROM LIGHT — Uygulama kabuğu v5 (üst bar + kenar çubuğu)
+   Ana sayfa ve açılış ekranıyla aynı dil: tek zemin, ince çizgiler,
+   tek renkli ikonlar, cyan vurgu. "Clean Light" temasına dokunmaz.
+   ===================================================================== */
+
+html:not([data-theme="clean-light"]) {
+    --sh-bg: #03070f;
+    --sh-glass: rgba(3, 7, 15, .8);
+    --sh-line: rgba(148, 197, 255, .11);
+    --sh-line-2: rgba(148, 197, 255, .07);
+    --sh-ink: #e6f0fb;
+    --sh-dim: #8193ad;
+    --sh-mute: #4f6383;
+    --sh-cyan: #00e5ff;
+    --sh-mono: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+/* ==================== KENAR ÇUBUĞU ==================== */
+html:not([data-theme="clean-light"]) .app-sidebar {
+    background:
+        linear-gradient(180deg, rgba(0, 229, 255, .035), transparent 220px),
+        var(--sh-bg) !important;
+    border-right: 1px solid var(--sh-line) !important;
+    box-shadow: none !important;
+}
+
+html:not([data-theme="clean-light"]) .sidebar-header {
+    height: 72px;
+    min-height: 72px;
+    border-bottom: 1px solid var(--sh-line) !important;
+}
+
+/* logo kutusu: kenar çubuğunda ve üst barda aynı */
+html:not([data-theme="clean-light"]) .brand-shield {
+    background: rgba(0, 229, 255, .06) !important;
+    border: 1px solid rgba(0, 229, 255, .32) !important;
+    box-shadow: 0 0 20px -6px rgba(0, 229, 255, .6), inset 0 0 12px rgba(0, 229, 255, .06) !important;
+    border-radius: 11px !important;
+}
+
+html:not([data-theme="clean-light"]) .brand-name {
+    color: #fff !important;
+}
+
+html:not([data-theme="clean-light"]) .brand-tier {
+    font-family: var(--sh-mono) !important;
+    font-size: 9.5px !important;
+    color: var(--sh-cyan) !important;
+}
+
+html:not([data-theme="clean-light"]) .nav-section-label {
+    font: 600 9.5px/1 var(--sh-mono) !important;
+    letter-spacing: 1.4px !important;
+    color: var(--sh-mute) !important;
+}
+
+/* menü düğmeleri: tek renk, sade */
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn,
+html:not([data-theme="clean-light"]) #nav-btn-developer {
+    color: var(--sh-dim) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    animation: none !important;
+    filter: none !important;
+    transition: background .2s, color .2s, border-color .2s !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn .nav-icon {
+    color: inherit !important;
+    background: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn .nav-icon svg {
+    filter: none !important;
+    animation: none !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .045) !important;
+    border-color: var(--sh-line) !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn.active {
+    color: var(--sh-cyan) !important;
+    background: rgba(0, 229, 255, .08) !important;
+    border-color: rgba(0, 229, 255, .3) !important;
+    box-shadow: 0 0 24px -10px rgba(0, 229, 255, .7) !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn.active .nav-label {
+    color: #fff !important;
+}
+
+/* aktif sayfa işareti: kenarda ince cyan çizgi */
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn::before,
+html:not([data-theme="clean-light"]) #nav-btn-developer::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -15px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    width: 2px !important;
+    height: 18px !important;
+    margin-top: -9px !important;
+    background: var(--sh-cyan) !important;
+    border-radius: 0 2px 2px 0 !important;
+    box-shadow: 0 0 10px var(--sh-cyan) !important;
+    transform: scaleY(0) !important;
+    opacity: 1 !important;
+    animation: none !important;
+    clip-path: none !important;
+    transition: transform .25s cubic-bezier(.16, 1, .3, 1) !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn.active::before {
+    transform: scaleY(1) !important;
+}
+
+html:not([data-theme="clean-light"]) #nav-btn-developer::after,
+html:not([data-theme="clean-light"]) #nav-btn-developer .nav-label::before,
+html:not([data-theme="clean-light"]) #nav-btn-developer .nav-label::after {
+    display: none !important;
+}
+
+html:not([data-theme="clean-light"]) #nav-btn-developer .nav-label {
+    animation: none !important;
+    text-shadow: none !important;
+    transform: none !important;
+}
+
+/* rozetler (menü açıkken görünür) */
+html:not([data-theme="clean-light"]) .app-sidebar .nav-badge-new {
+    background: rgba(255, 255, 255, .04) !important;
+    border: 1px solid var(--sh-line) !important;
+    color: #9fb3cc !important;
+    font: 600 9px/1 var(--sh-mono) !important;
+    letter-spacing: .6px !important;
+    box-shadow: none !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-badge {
+    background: rgba(16, 185, 129, .1) !important;
+    border: 1px solid rgba(16, 185, 129, .38) !important;
+    color: #6ee7b7 !important;
+    font: 700 9px/1 var(--sh-mono) !important;
+    box-shadow: none !important;
+}
+
+/* alt durum kartı */
+html:not([data-theme="clean-light"]) .sidebar-footer {
+    border-top: 1px solid var(--sh-line) !important;
+}
+
+html:not([data-theme="clean-light"]) .cluster-card {
+    background: rgba(255, 255, 255, .025) !important;
+    border: 1px solid var(--sh-line) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+html:not([data-theme="clean-light"]) .cluster-label,
+html:not([data-theme="clean-light"]) .cluster-sub {
+    font-family: var(--sh-mono) !important;
+}
+
+/* ==================== ÜST BAR ==================== */
+html:not([data-theme="clean-light"]) .app-topbar {
+    height: 72px;
+    min-height: 72px;
+    background: var(--sh-glass) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--sh-line) !important;
+    box-shadow: none !important;
+}
+
+html:not([data-theme="clean-light"]) .topbar-right {
+    gap: 8px !important;
+}
+
+/* menü aç/kapa düğmesi */
+html:not([data-theme="clean-light"]) .sidebar-toggle-btn {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, .03) !important;
+    border: 1px solid var(--sh-line) !important;
+    color: var(--sh-dim) !important;
+    box-shadow: none !important;
+}
+
+html:not([data-theme="clean-light"]) .sidebar-toggle-btn:hover {
+    color: #fff !important;
+    border-color: rgba(0, 229, 255, .4) !important;
+}
+
+/* yol göstergesi */
+html:not([data-theme="clean-light"]) .crumb-root {
+    font: 500 10.5px/1 var(--sh-mono) !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase;
+    color: var(--sh-mute) !important;
+}
+
+html:not([data-theme="clean-light"]) .crumb-separator {
+    color: #2d3d56 !important;
+}
+
+html:not([data-theme="clean-light"]) .crumb-active {
+    font-weight: 650 !important;
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* arama */
+html:not([data-theme="clean-light"]) .search-command-btn {
+    height: 38px !important;
+    max-width: 300px;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, .03) !important;
+    border: 1px solid var(--sh-line) !important;
+    color: var(--sh-dim) !important;
+    box-shadow: none !important;
+}
+
+html:not([data-theme="clean-light"]) .search-command-btn > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html:not([data-theme="clean-light"]) .search-command-btn:hover {
+    border-color: rgba(0, 229, 255, .4) !important;
+    color: #fff !important;
+}
+
+html:not([data-theme="clean-light"]) .search-command-btn kbd {
+    background: rgba(255, 255, 255, .04) !important;
+    border: 1px solid var(--sh-line) !important;
+    color: #9fb3cc !important;
+    font: 600 10px/1 var(--sh-mono) !important;
+    box-shadow: none !important;
+}
+
+/* canlı durum çipi */
+html:not([data-theme="clean-light"]) .cyber-telemetry-chip {
+    height: 38px;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    background: rgba(16, 185, 129, .08) !important;
+    border: 1px solid rgba(16, 185, 129, .32) !important;
+    box-shadow: none !important;
+    font-family: var(--sh-mono) !important;
+}
+
+html:not([data-theme="clean-light"]) .cyber-telemetry-chip .telemetry-label {
+    color: #6ee7b7 !important;
+    font-size: 10.5px !important;
+    letter-spacing: 1px !important;
+}
+
+html:not([data-theme="clean-light"]) .cyber-telemetry-chip .telemetry-crypto {
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--sh-mute) !important;
+    font-size: 10px !important;
+}
+
+/* tüm üst bar düğmeleri: aynı biçim */
+html:not([data-theme="clean-light"]) .app-topbar .topbar-pill-btn {
+    height: 38px !important;
+    padding: 0 13px !important;
+    gap: 8px !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, .03) !important;
+    border: 1px solid var(--sh-line) !important;
+    color: #cbd8e8 !important;
+    font: 600 12.5px/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    text-decoration: none !important;
+    transition: border-color .2s, background .2s, color .2s !important;
+}
+
+html:not([data-theme="clean-light"]) .app-topbar .topbar-pill-btn:hover {
+    border-color: rgba(0, 229, 255, .45) !important;
+    background: rgba(0, 229, 255, .06) !important;
+    color: #fff !important;
+}
+
+html:not([data-theme="clean-light"]) .app-topbar .topbar-pill-btn span {
+    font-size: 12.5px !important;
+    color: inherit !important;
+}
+
+/* emojileri renkli küçük noktalarla değiştir */
+html:not([data-theme="clean-light"]) .ddos-shortcut-pill > span:first-child,
+html:not([data-theme="clean-light"]) #btn-changelog-toggle > span:first-child,
+html:not([data-theme="clean-light"]) #btn-language-toggle > span:first-child {
+    display: none !important;
+}
+
+html:not([data-theme="clean-light"]) .ddos-shortcut-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: #f87171;
+    box-shadow: 0 0 8px #f87171;
+}
+
+html:not([data-theme="clean-light"]) #btn-language-toggle::before {
+    content: "DİL";
+    font: 600 9.5px/1 var(--sh-mono);
+    letter-spacing: 1px;
+    color: var(--sh-mute);
+}
+
+html:not([data-theme="clean-light"]) #current-lang-label {
+    font: 700 11.5px/1 var(--sh-mono) !important;
+    color: var(--sh-cyan) !important;
+}
+
+/* tema menüsü */
+html:not([data-theme="clean-light"]) .topbar-menu-popup {
+    background: rgba(5, 10, 22, .96) !important;
+    border: 1px solid var(--sh-line) !important;
+    border-radius: 12px !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9) !important;
+}
+
+/* giriş düğmesi: ana sayfadaki ana düğmeyle aynı */
+html:not([data-theme="clean-light"]) #topbar-login-btn {
+    height: 38px !important;
+    padding: 0 16px !important;
+    border-radius: 10px !important;
+    border: 0 !important;
+    color: #02131a !important;
+    background: linear-gradient(135deg, #34f5d0, #00e5ff 55%, #38bdf8) !important;
+    box-shadow: 0 0 0 1px rgba(0, 229, 255, .35), 0 10px 26px -10px rgba(0, 229, 255, .8) !important;
+    font: 700 12.5px/1 var(--font-sans, 'Plus Jakarta Sans', sans-serif) !important;
+    animation: none !important;
+}
+
+html:not([data-theme="clean-light"]) #topbar-login-btn svg {
+    stroke: #02131a;
+}
+
+/* masaüstünde logo kenar çubuğunda zaten var: üst bardaki kopyayı gizle */
+@media (min-width: 1025px) {
+    html:not([data-theme="clean-light"]) .topbar-brand-badge {
+        display: none !important;
+    }
+}
+
+/* dar ekranlarda üst barı sıkıştır */
+@media (max-width: 1600px) {
+    html:not([data-theme="clean-light"]) #current-theme-label {
+        display: none !important;
+    }
+
+    html:not([data-theme="clean-light"]) .search-command-btn {
+        max-width: 230px;
+    }
+}
+
+@media (max-width: 1400px) {
+    html:not([data-theme="clean-light"]) .cyber-telemetry-chip .telemetry-crypto {
+        display: none !important;
+    }
+
+    html:not([data-theme="clean-light"]) #btn-changelog-toggle [data-i18n="topbar_updates"] {
+        display: none !important;
+    }
+
+    html:not([data-theme="clean-light"]) #btn-changelog-toggle::before {
+        content: "v5.0";
+        font: 600 11px/1 var(--sh-mono);
+    }
+
+    html:not([data-theme="clean-light"]) .search-command-btn {
+        max-width: 190px;
+    }
+}
+
+/* tema düğmesinde ikon her zaman görünsün */
+html:not([data-theme="clean-light"]) #btn-theme-toggle svg {
+    display: inline-block !important;
+    flex: none;
+    stroke: currentColor;
+}
+
+/* mobil: üst barı ekrana sığdır */
+@media (max-width: 600px) {
+
+    html:not([data-theme="clean-light"]) .ddos-shortcut-pill,
+    html:not([data-theme="clean-light"]) #btn-changelog-toggle {
+        display: none !important;
+    }
+
+    html:not([data-theme="clean-light"]) #btn-language-toggle::before {
+        display: none;
+    }
+
+    html:not([data-theme="clean-light"]) .topbar-right {
+        gap: 6px !important;
+    }
+
+    html:not([data-theme="clean-light"]) .app-topbar .topbar-pill-btn,
+    html:not([data-theme="clean-light"]) .search-command-btn,
+    html:not([data-theme="clean-light"]) .sidebar-toggle-btn {
+        height: 36px !important;
+    }
+
+    html:not([data-theme="clean-light"]) .app-topbar .topbar-pill-btn {
+        padding: 0 10px !important;
+    }
+}
+
+/* ==================== KENAR ÇUBUĞU v5.1: açık menü düzeni ==================== */
+@media (min-width: 769px) {
+    html:not([data-theme="clean-light"]) .app-sidebar:not(.sidebar-collapsed) {
+        width: 288px !important;
+    }
+}
+
+html:not([data-theme="clean-light"]) .sidebar-nav {
+    gap: 2px !important;
+    padding: 18px 14px !important;
+}
+
+html:not([data-theme="clean-light"]) .nav-section-label {
+    margin: 16px 0 6px 10px !important;
+    padding: 0 !important;
+}
+
+html:not([data-theme="clean-light"]) .nav-section-label:first-child {
+    margin-top: 2px !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn {
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    gap: 12px !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    line-height: 1.2 !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn .nav-icon svg {
+    width: 17px !important;
+    height: 17px !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-label {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+}
+
+html:not([data-theme="clean-light"]) .app-sidebar .nav-badge,
+html:not([data-theme="clean-light"]) .app-sidebar .nav-badge-new {
+    flex: none !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    padding: 4px 6px !important;
+    border-radius: 5px !important;
+    font-size: 8.5px !important;
+    line-height: 1 !important;
+    letter-spacing: .5px !important;
+}
+
+/* daraltılmış menüde rozet ve yazılar gizli kalsın, ikonlar ortalı */
+@media (min-width: 769px) {
+    html:not([data-theme="clean-light"]) .app-sidebar.sidebar-collapsed .nav-btn {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+}
+
+/* aktif işaret çizgisi düğmenin dışında durduğu için kırpılmasın */
+html:not([data-theme="clean-light"]) .app-sidebar .nav-btn {
+    overflow: visible !important;
+}

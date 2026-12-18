@@ -1416,14 +1416,22 @@
         }
 
         function switchTab(tabId) {
-            // Save current history HTML to active tab before switching
+            // Save current history HTML & shell state to active tab before switching
             const cur = getActiveTab();
-            if (cur) cur.historyHtml = historyZone.innerHTML;
+            if (cur) {
+                cur.historyHtml = historyZone.innerHTML;
+                if (window.KaliLiveEngine && typeof window.KaliLiveEngine.exportTabState === 'function') {
+                    cur.shellState = window.KaliLiveEngine.exportTabState();
+                }
+            }
 
             activeTabId = tabId;
             const next = getActiveTab();
             if (next) {
                 historyZone.innerHTML = next.historyHtml;
+                if (window.KaliLiveEngine && typeof window.KaliLiveEngine.importTabState === 'function') {
+                    window.KaliLiveEngine.importTabState(next.shellState || null);
+                }
             }
             renderTabs();
             input.focus();

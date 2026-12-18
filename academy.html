@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Cascadia+Code:wght@400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Cascadia+Code:wght@400;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=4.3">
     <link rel="stylesheet" href="animations.css?v=4.3">
@@ -5299,6 +5299,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="academy.css?v=5.0">
 </head>
 
 <body class="academy-body theme-corporate-cyber">
@@ -5319,9 +5320,9 @@
 
             <!-- Slide-out Rooms Drawer Toggle Button -->
             <button type="button" class="btn-toggle-rooms-drawer" id="btn-toggle-rooms-drawer"
-                title="Eğitim Odaları Listesi (71)">
+                title="Eğitim Odaları Listesi (76)">
                 <span class="drawer-hamburger">☰</span>
-                <span class="drawer-label">Odalar (71)</span>
+                <span class="drawer-label">Odalar (76)</span>
                 <span class="drawer-active-tag" id="drawer-active-tag">STARTER-01</span>
             </button>
         </div>
@@ -5448,15 +5449,15 @@
             <div class="track-filter-bar">
                 <button type="button" class="track-filter-btn track-btn-all active" data-track="all">
                     <span class="track-btn-main">🌐 TÜMÜ</span>
-                    <span class="track-btn-count">69</span>
+                    <span class="track-btn-count">76</span>
                 </button>
                 <button type="button" class="track-filter-btn track-btn-starter" data-track="starter">
                     <span class="track-btn-main">🌱 STARTER</span>
-                    <span class="track-btn-count">18</span>
+                    <span class="track-btn-count">22</span>
                 </button>
                 <button type="button" class="track-filter-btn track-btn-red" data-track="red">
                     <span class="track-btn-main">⚔️ RED</span>
-                    <span class="track-btn-count">20</span>
+                    <span class="track-btn-count">22</span>
                 </button>
                 <button type="button" class="track-filter-btn track-btn-blue" data-track="blue">
                     <span class="track-btn-main">🛡️ BLUE</span>
@@ -5464,7 +5465,7 @@
                 </button>
                 <button type="button" class="track-filter-btn track-btn-purple" data-track="purple">
                     <span class="track-btn-main">🔮 PURPLE</span>
-                    <span class="track-btn-count">14</span>
+                    <span class="track-btn-count">15</span>
                 </button>
             </div>
 
@@ -7178,7 +7179,7 @@
                             <div>Bu sertifika, aşağıda ismi yer alan siber güvenlik adayına verilmiştir:</div>
                             <div class="name">${studentName}</div>
                             <p class="desc">
-                                LFL Siber Akademi bünyesindeki <strong>Starter Track (18 Temel Eğitim Odası)</strong> ve interaktif Kali Linux terminal simülasyonlarını (Ağ Temelleri, Port Analizi, DNS, Linux Mimarisi, Nmap, Kriptografi, Log Analizi, Paket Yakalama ve Güvenlik Duvarı) başarıyla uygulayarak bu belgeyi almaya hak kazanmıştır.
+                                LFL Siber Akademi bünyesindeki <strong>Starter Track (22 Temel Eğitim Odası)</strong> ve interaktif Kali Linux terminal simülasyonlarını (Ağ Temelleri, LAN/Switch/Router, Port Analizi, DNS, Linux Mimarisi, VMware &amp; Metasploitable 2 Labı, Nmap, Kriptografi, Log Analizi, Paket Yakalama ve Güvenlik Duvarı) başarıyla uygulayarak bu belgeyi almaya hak kazanmıştır.
                             </p>
                             <div class="footer">
                                 <span>TARİH: ${new Date().toLocaleDateString('tr-TR')}</span>
@@ -7984,9 +7985,9 @@
                             const pct = Math.round((completed / 5) * 100);
                             progText.textContent = `🌱 İlk Adım: ${completed}/5 (%${pct})`;
                             if (progBar) progBar.style.width = pct + '%';
-                        } else if (completed < 18) {
-                            const pct = Math.round((completed / 18) * 100);
-                            progText.textContent = `🌱 Starter: ${completed}/18 (%${pct})`;
+                        } else if (completed < 22) {
+                            const pct = Math.round((completed / 22) * 100);
+                            progText.textContent = `🌱 Starter: ${completed}/22 (%${pct})`;
                             if (progBar) progBar.style.width = pct + '%';
                         }
                     }
@@ -8083,11 +8084,28 @@
                     ? window.academyEngine.state.completedRooms.length
                     : 0;
 
-                const shouldEnableFocus = urlParams.get('focus') === '1'
+                const reqRoom = (urlParams.get('room') || '').toLowerCase();
+                const deepNonStarter = reqRoom && !reqRoom.startsWith('starter');
+
+                const shouldEnableFocus = !deepNonStarter && (
+                    urlParams.get('focus') === '1'
                     || (savedFocus === null && completedCount < 5)
-                    || savedFocus === '1';
+                    || savedFocus === '1'
+                );
 
                 applyFocusMode(shouldEnableFocus, false);
+
+                if (deepNonStarter) {
+                    const track = (urlParams.get('track') || reqRoom.split('-')[0] || 'all').toLowerCase();
+                    const tBtn = document.querySelector('.track-filter-btn[data-track="' + track + '"]')
+                        || document.querySelector('.track-filter-btn[data-track="all"]');
+                    if (tBtn) tBtn.click();
+                    const eng = window.academyEngine;
+                    if (eng && typeof eng.selectRoom === 'function'
+                        && (!eng.currentRoom || eng.currentRoom.id !== reqRoom)) {
+                        try { eng.selectRoom(reqRoom); } catch (e) {}
+                    }
+                }
 
                 const btnFocus = document.getElementById('btn-focus-mode');
                 if (btnFocus) {

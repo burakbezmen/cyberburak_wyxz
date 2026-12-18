@@ -1,0 +1,420 @@
+/* =====================================================================
+   LFL // LOST FROM LIGHT — Akademi oda ekranı v5
+   Ana sayfa (home.css) tasarım diline uyar: tek koyu zemin, hairline
+   çizgiler, tek tip cam kartlar, cyan vurgu, mono etiketler, serif italik.
+   Bu dosya academy.html'deki inline stillerin ÜSTÜNE biner (en sonda yüklenir).
+   ===================================================================== */
+
+:root {
+    --ac-bg: #03070f;
+    --ac-surface: #060c18;
+    --ac-glass: rgba(255, 255, 255, .025);
+    --ac-glass-2: rgba(255, 255, 255, .04);
+    --ac-line: rgba(148, 197, 255, .11);
+    --ac-line-2: rgba(148, 197, 255, .07);
+    --ac-ink: #e9f3ff;
+    --ac-dim: #93a4bf;
+    --ac-mute: #5f7392;
+    --ac-cy: #00e5ff;
+    --ac-mono: 'JetBrains Mono', monospace;
+    --ac-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+}
+
+body,
+.academy-workspace {
+    background: var(--ac-bg) !important;
+}
+
+/* radyoyu bırak, her yerdeki serif vurgu */
+.cockpit-analogy-card em,
+.cockpit-theory-reader-card em,
+.analogy-title em {
+    font-family: var(--ac-serif);
+    font-style: italic;
+    color: var(--ac-cy);
+}
+
+/* ==================== ÜST NAVBAR ==================== */
+.academy-navbar {
+    background: rgba(3, 7, 15, .82) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--ac-line) !important;
+    box-shadow: none !important;
+}
+
+.view-mode-selector {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 11px !important;
+    padding: 3px !important;
+}
+
+.view-mode-btn {
+    border-radius: 8px !important;
+    font: 600 12.5px/1 var(--font-sans, sans-serif) !important;
+    color: var(--ac-dim) !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.view-mode-btn.active {
+    background: rgba(0, 229, 255, .1) !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 229, 255, .3) !important;
+}
+
+.acad-util-btn,
+.btn-toggle-rooms-drawer,
+.btn-role-quiz {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 9px !important;
+    color: var(--ac-dim) !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+.acad-util-btn:hover,
+.btn-toggle-rooms-drawer:hover {
+    border-color: rgba(0, 229, 255, .4) !important;
+    color: #fff !important;
+    background: rgba(0, 229, 255, .06) !important;
+}
+
+.acad-util-btn.active-mode,
+.acad-util-btn.active {
+    border-color: rgba(0, 229, 255, .4) !important;
+    color: var(--ac-cy) !important;
+}
+
+.btn-role-quiz {
+    background: linear-gradient(135deg, #34f5d0, #00e5ff 55%, #38bdf8) !important;
+    color: #02131a !important;
+    border: 0 !important;
+    font-weight: 700 !important;
+}
+
+.academy-progress-track {
+    background: rgba(255, 255, 255, .06) !important;
+    border: 1px solid var(--ac-line) !important;
+}
+
+.academy-progress-fill {
+    background: linear-gradient(90deg, #10b981, #00e5ff 55%, #a78bfa) !important;
+}
+
+.academy-progress-meta,
+#room-progress-text {
+    font-family: var(--ac-mono) !important;
+    color: var(--ac-mute) !important;
+}
+
+/* ==================== ODA LİSTESİ (SOL) ==================== */
+.academy-rooms-sidebar {
+    background: var(--ac-surface) !important;
+    border-right: 1px solid var(--ac-line) !important;
+}
+
+.rooms-sidebar-header,
+.track-filter-bar,
+.rooms-sidebar-title {
+    border-color: var(--ac-line) !important;
+}
+
+.rooms-sidebar-title {
+    font-family: var(--ac-mono) !important;
+    letter-spacing: 1px !important;
+    color: var(--ac-dim) !important;
+}
+
+.track-filter-btn {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 8px !important;
+    font: 600 10.5px/1 var(--ac-mono) !important;
+    letter-spacing: .5px !important;
+    color: var(--ac-dim) !important;
+    box-shadow: none !important;
+}
+
+.track-filter-btn.active {
+    color: #fff !important;
+    border-color: rgba(0, 229, 255, .4) !important;
+    background: rgba(0, 229, 255, .08) !important;
+}
+
+.track-btn-red.active {
+    border-color: rgba(239, 68, 68, .5) !important;
+    background: rgba(239, 68, 68, .12) !important;
+    color: #fca5a5 !important;
+}
+
+.track-btn-blue.active {
+    border-color: rgba(56, 189, 248, .5) !important;
+    background: rgba(56, 189, 248, .12) !important;
+    color: #7dd3fc !important;
+}
+
+.track-btn-purple.active {
+    border-color: rgba(167, 139, 250, .5) !important;
+    background: rgba(167, 139, 250, .14) !important;
+    color: #c4b5fd !important;
+}
+
+/* oda kartları listesi */
+.room-list-item,
+.room-nav-card {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.room-list-item:hover,
+.room-nav-card:hover {
+    border-color: rgba(0, 229, 255, .35) !important;
+    background: rgba(0, 229, 255, .05) !important;
+}
+
+.room-list-item.active,
+.room-nav-card.active,
+.room-list-item.current {
+    border-color: rgba(0, 229, 255, .5) !important;
+    background: rgba(0, 229, 255, .1) !important;
+    box-shadow: 0 0 24px -12px rgba(0, 229, 255, .8) !important;
+}
+
+/* ==================== OYUN ALANI ZEMİNİ ==================== */
+.academy-theory-panel {
+    background: radial-gradient(70% 50% at 80% 0%, rgba(37, 99, 235, .1), transparent 70%), var(--ac-bg) !important;
+}
+
+/* tüm kokpit kartları: tek tip cam + hairline */
+.cockpit-hud-header,
+.cockpit-analogy-card,
+.cockpit-theory-reader-card,
+.cockpit-pipeline-card,
+.cockpit-anatomy-card,
+.cockpit-output-card,
+.cockpit-terms-card,
+.cockpit-quiz-card,
+.cockpit-radar-card,
+.cockpit-action-launchpad,
+.cockpit-completed-card,
+.cockpit-deep-dive-details,
+.cockpit-tactical-tip {
+    background: linear-gradient(180deg, var(--ac-glass-2), var(--ac-glass)) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 16px !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 60px -40px rgba(0, 229, 255, .35) !important;
+}
+
+/* kart başlık etiketleri → mono micro-label */
+.analogy-badge,
+.anatomy-title,
+.anatomy-header,
+.cockpit-hud-header .hud-room-code {
+    font-family: var(--ac-mono) !important;
+    letter-spacing: 1px !important;
+}
+
+/* HUD pill'leri */
+.hud-track-pill,
+.hud-level-pill,
+.hud-room-code,
+.hud-xp-badge,
+.hud-rank-pill,
+.hud-streak-pill {
+    font-family: var(--ac-mono) !important;
+    border-radius: 7px !important;
+}
+
+.hud-mission-title {
+    letter-spacing: -.02em !important;
+}
+
+/* pipeline düğümleri */
+.pipe-node-tool,
+.pipe-node-source,
+.pipe-node-output {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 12px !important;
+}
+
+.pipe-node-output {
+    border-color: rgba(0, 229, 255, .4) !important;
+    background: rgba(0, 229, 255, .08) !important;
+}
+
+/* anatomi kartları */
+.anatomy-token-card {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.anatomy-token-card:hover {
+    border-color: rgba(0, 229, 255, .4) !important;
+}
+
+.token-badge {
+    font-family: var(--ac-mono) !important;
+    background: rgba(0, 229, 255, .1) !important;
+    color: var(--ac-cy) !important;
+    border: 1px solid rgba(0, 229, 255, .3) !important;
+}
+
+.token-role {
+    color: var(--ac-cy) !important;
+    font-family: var(--ac-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: .5px !important;
+}
+
+/* çıktı dedektifi */
+.output-decoder-item {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 10px !important;
+}
+
+.decoder-snippet {
+    font-family: var(--ac-mono) !important;
+    background: rgba(2, 6, 16, .6) !important;
+    border: 1px solid var(--ac-line-2) !important;
+    color: #b9c8de !important;
+}
+
+/* terim çipleri */
+.term-flashchip {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 10px !important;
+}
+
+.term-flashchip:hover {
+    border-color: rgba(0, 229, 255, .35) !important;
+}
+
+.term-flashchip-name {
+    color: #fff !important;
+}
+
+/* quiz */
+.quiz-option-btn {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 11px !important;
+    color: var(--ac-ink) !important;
+    box-shadow: none !important;
+}
+
+.quiz-option-btn:hover {
+    border-color: rgba(0, 229, 255, .4) !important;
+    background: rgba(0, 229, 255, .05) !important;
+}
+
+.quiz-option-btn.correct {
+    border-color: rgba(16, 185, 129, .6) !important;
+    background: rgba(16, 185, 129, .12) !important;
+}
+
+.quiz-option-btn.wrong {
+    border-color: rgba(239, 68, 68, .6) !important;
+    background: rgba(239, 68, 68, .12) !important;
+}
+
+.quiz-option-letter {
+    font-family: var(--ac-mono) !important;
+    background: rgba(255, 255, 255, .05) !important;
+    border: 1px solid var(--ac-line) !important;
+    color: var(--ac-cy) !important;
+}
+
+.quiz-feedback-box.success {
+    background: rgba(16, 185, 129, .1) !important;
+    border: 1px solid rgba(16, 185, 129, .4) !important;
+    color: #6ee7b7 !important;
+}
+
+.quiz-feedback-box.error {
+    background: rgba(239, 68, 68, .1) !important;
+    border: 1px solid rgba(239, 68, 68, .4) !important;
+    color: #fca5a5 !important;
+}
+
+/* launchpad komut önizleme */
+.launchpad-cmd-display,
+.cockpit-launchpad-cmd {
+    font-family: var(--ac-mono) !important;
+    background: rgba(2, 6, 16, .7) !important;
+    border: 1px solid var(--ac-line) !important;
+    color: #b9c8de !important;
+}
+
+.launchpad-prompt {
+    color: #34d399 !important;
+}
+
+.btn-cockpit-fire {
+    background: linear-gradient(135deg, #34f5d0, #00e5ff 55%, #38bdf8) !important;
+    color: #02131a !important;
+    border: 0 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 0 1px rgba(0, 229, 255, .35), 0 12px 30px -10px rgba(0, 229, 255, .8) !important;
+}
+
+.btn-cockpit-prev,
+.btn-cockpit-next,
+.btn-cockpit-next-mission,
+.btn-hud-nav,
+.btn-pipeline-pulse,
+.btn-cockpit-split-toggle,
+.btn-copy-launchpad-cmd {
+    background: var(--ac-glass) !important;
+    border: 1px solid var(--ac-line) !important;
+    border-radius: 10px !important;
+    color: var(--ac-ink) !important;
+    box-shadow: none !important;
+}
+
+.btn-cockpit-next:hover,
+.btn-cockpit-prev:hover,
+.btn-cockpit-next-mission:hover {
+    border-color: rgba(0, 229, 255, .45) !important;
+    color: #fff !important;
+}
+
+/* ==================== TERMİNAL PANELİ ==================== */
+.academy-terminal-panel {
+    background: var(--ac-surface) !important;
+    border-left: 1px solid var(--ac-line) !important;
+}
+
+.mini-terminal-body,
+#room-terminal-history {
+    font-family: var(--ac-mono) !important;
+    background: rgba(2, 6, 16, .6) !important;
+}
+
+.terminal-cmd-input,
+#room-terminal-input {
+    font-family: var(--ac-mono) !important;
+    color: var(--ac-ink) !important;
+}
+
+/* mobil sekmeler */
+.mobile-view-tabs,
+.mob-view-btn {
+    background: var(--ac-surface) !important;
+    border-color: var(--ac-line) !important;
+}
+
+.mob-view-btn.active {
+    color: var(--ac-cy) !important;
+}
