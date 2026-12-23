@@ -426,14 +426,7 @@
     // 100% Client-Side High-Sec Defense Engine & Threat Inspector
     // ==========================================================================
     const lflSecurityShield = (() => {
-        // 1. Anti-Clickjacking / Frame-Buster Defense
-        if (window.top !== window.self) {
-            try {
-                window.top.location = window.self.location;
-            } catch (e) {
-                document.documentElement.innerHTML = '<div style="background:#040711;color:#ef4444;height:100vh;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:18px;font-weight:bold;">[BLOCKED] CLICKJACKING_DETECTED: Yetkisiz çerçeveleme engellendi.</div>';
-            }
-        }
+        // 1. Frame-buster / Anti-Clickjacking devre dışı (iframe/embed uyumlu)
 
         // 2. Anti-Self-XSS Console Security Warning
         try {
